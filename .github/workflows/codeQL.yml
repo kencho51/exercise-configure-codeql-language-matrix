@@ -5,8 +5,14 @@ on:
     branches: [main]
 
 jobs:
-  CodeQL-Build:
+   CodeQL-Build:
+    name: CodeQL (${{ matrix.language }})
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ["javascript"]
 
     permissions:
       # required for all workflows
